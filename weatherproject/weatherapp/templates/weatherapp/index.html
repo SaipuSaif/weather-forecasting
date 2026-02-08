@@ -1,0 +1,39 @@
+{% extends 'weatherapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="weather-card">
+
+    <h2 class="title">Weather Forecast</h2>
+    <p class="date">{{ day }}</p>
+
+    <form method="POST" class="search-form">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Search any place..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    <button id="locationBtn" class="location-btn">
+        📍 Use my location
+    </button>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+        <h3 class="city">{{ weather.city }}</h3>
+
+        <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+
+        <div class="temperature">{{ weather.temp }}°C</div>
+        <div class="description">{{ weather.description }}</div>
+
+        <div class="extra">
+            <span>💧 {{ weather.humidity }}%</span>
+            <span>🌬 {{ weather.wind }} m/s</span>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

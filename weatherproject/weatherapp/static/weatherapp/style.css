@@ -1,0 +1,73 @@
+:root {
+    --bg: #eef2f7;
+    --card: #ffffff;
+    --text: #222;
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e5e7eb;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+}
+
+    .weather-card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 22px;             
+        width: 100%;
+        
+        max-width: 360px;           
+        box-shadow: 0 15px 30px rgba(0,0,0,.12);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+
+.title {
+    font-weight: 600;
+}
+
+.date {
+    opacity: .7;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.search-form button,
+.location-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 30px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.temperature {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.extra {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+}
+
+.error {
+    color: #ef4444;
+}
